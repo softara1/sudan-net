@@ -1,0 +1,67 @@
+// Demo file for the long-code tutorial (Sudan Net). Contents: the Apps Script feed aggregator.
+// مجمّع فيد عام: يدمج عدة فيدات RSS/Atom في فيد RSS واحد
+// غيّر أسطر FEEDS تحت لروابط مواقعك فقط - الباقي خلّه كما هو
+var FEEDS = [
+  {url: 'ضع-رابط-الفيد-الأول-هنا', tag: 'اسم المصدر الأول'},
+  {url: 'ضع-رابط-الفيد-الثاني-هنا', tag: 'اسم المصدر الثاني'},
+  {url: 'ضع-رابط-الفيد-الثالث-هنا', tag: 'اسم المصدر الثالث'}
+];
+function doGet() {
+  var cache = CacheService.getScriptCache();
+  var cached = cache.get('agg');
+  if (cached) {
+    return ContentService.createTextOutput(cached).setMimeType(ContentService.MimeType.XML);
+  }
+  var items = [];
+  FEEDS.forEach(function (f) {
+    try {
+      var xml = UrlFetchApp.fetch(f.url, {muteHttpExceptions: true, followRedirects: true}).getContentText();
+      var doc = XmlService.parse(xml);
+      var root = doc.getRootElement();
+      var channel = root.getChild('channel');
+      if (channel) {
+        channel.getChildren('item').forEach(function (it) {
+          items.push({
+            title: it.getChildText('title') || '',
+            link: it.getChildText('link') || '',
+            date: new Date(it.getChildText('pubDate') || 0),
+            tag: f.tag
+          });
+        });
+      } else {
+        var ns = root.getNamespace();
+        root.getChildren('entry', ns).forEach(function (en) {
+          var link = '';
+          en.getChildren('link', ns).forEach(function (l) {
+            var rel = l.getAttribute('rel');
+            if (rel && rel.getValue() === 'alternate') link = l.getAttribute('href').getValue();
+          });
+          items.push({
+            title: en.getChildText('title', ns) || '',
+            link: link,
+            date: new Date(en.getChildText('published', ns) || en.getChildText('updated', ns) || 0),
+            tag: f.tag
+          });
+        });
+      }
+    } catch (err) {}
+  });
+  items.sort(function (a, b) { return b.date - a.date; });
+  items = items.slice(0, 20);
+  var esc = function (s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var out = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+    + '<title>مجمع كل المواضيع</title>'
+    + '<link>https://example.com/</link>'
+    + '<description>فيد مجمع من عدة مصادر</description>';
+  items.forEach(function (it) {
+    out += '<item><title>' + esc('[' + it.tag + '] ' + it.title) + '</title>'
+      + '<link>' + esc(it.link) + '</link>'
+      + '<guid isPermaLink="true">' + esc(it.link) + '</guid>'
+      + '<pubDate>' + it.date.toUTCString() + '</pubDate></item>';
+  });
+  out += '</channel></rss>';
+  cache.put('agg', out, 600);
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.XML);
+}
