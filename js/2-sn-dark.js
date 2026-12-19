@@ -61,3 +61,34 @@
   if (document.readyState !== "loading") run();
   else document.addEventListener("DOMContentLoaded", run);
 })();
+
+/* Ramadan 1448 strip: one thin line, countdown to 2027-02-08 00:00 Sudan time (+02:00). */
+(function () {
+  var TARGET = Date.UTC(2027, 1, 7, 22, 0, 0);
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var el = document.getElementById("snRamadan");
+    if (!el) return;
+    var diff = TARGET - Date.now();
+    if (diff <= 0) { el.style.display = "none"; return; }
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var dd = el.querySelector(".snr-d"), tt = el.querySelector(".snr-t");
+    if (dd) dd.textContent = d;
+    if (tt) tt.textContent = pad(h) + ":" + pad(m) + ":" + pad(sec);
+  }
+  function build() {
+    if (document.getElementById("snRamadan")) return;
+    var host = document.getElementById("wrap") || document.body;
+    if (!host) return;
+    var el = document.createElement("div");
+    el.id = "snRamadan";
+    el.setAttribute("role", "status");
+    el.innerHTML = '<span class="snr-crescent">\uD83C\uDF19</span><span class="snr-text">\u0627\u0644\u0644\u0647\u0645 \u0628\u0644\u0651\u063A\u0646\u0627 \u0631\u0645\u0636\u0627\u0646</span><span class="snr-cd"><b class="snr-d">\u2013</b> \u064A\u0648\u0645 <span class="snr-t">--:--:--</span></span>';
+    host.insertBefore(el, host.firstChild);
+    tick();
+    setInterval(tick, 1000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+})();

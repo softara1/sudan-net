@@ -68,3 +68,15 @@ html.sn-dark #add_username:not(#a):not(#b),html.sn-dark input#find_user:not(#a):
 html.sn-dark span.sn-title-text:not(#a):not(#b){color:#e5e7eb!important;-webkit-text-fill-color:#e5e7eb!important}
 html.sn-dark input::placeholder,html.sn-dark textarea::placeholder{color:#9ca3af!important;opacity:1!important}
 html.sn-dark div.block-topics-icon:not(#a):not(#b){background:#273244!important;color:#93c5fd!important}
+
+/* ==== Ramadan 1448 strip (single thin line, both modes) ==== */
+#snRamadan{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;overflow:hidden;box-sizing:border-box;height:34px;line-height:1;margin:0 0 8px;padding:0 8px;background:transparent;border:1px solid #d9c9a4;border-radius:10px;font-family:inherit;font-size:12px;white-space:nowrap;direction:rtl;max-width:100%}
+#snRamadan .snr-crescent{font-size:15px;line-height:1;flex:0 0 auto}
+#snRamadan .snr-text{font-weight:700;color:#8a6d2f;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#snRamadan .snr-cd{font-variant-numeric:tabular-nums;color:#6b5a33;flex:0 0 auto;display:flex;align-items:center;gap:3px}
+#snRamadan .snr-cd b{font-weight:800;color:#8a6d2f}
+#snRamadan .snr-t{font-variant-numeric:tabular-nums}
+html.sn-dark #snRamadan{border-color:#4b5563;background:rgba(147,197,253,.06)}
+html.sn-dark #snRamadan .snr-text,html.sn-dark #snRamadan .snr-cd b{color:#e5c07b}
+html.sn-dark #snRamadan .snr-cd{color:#cbd5e1}
+@media (max-width:400px){#snRamadan{font-size:11.5px;gap:5px;padding:0 6px;height:32px}}
