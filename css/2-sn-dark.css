@@ -14,3 +14,6 @@ html.sn-dark .friend-block-big *{color:#e5e7eb!important}
 html.sn-dark #profile-menu ul li a{background:#1f2937!important;color:#cbd5e1!important;border-color:#374151!important}
 html.sn-dark .snProfBtn.ghost{background:#273244!important;color:#e5e7eb!important;border-color:#374151!important}
 html.sn-dark #profile-tab-field-profil dd{background:#111827!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark .snProfBtn.ghost:not(#a):not(#b){background:#273244!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark .friend-buttons li a:not(#a):not(#b){background:#273244!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark .snProfHero-rank:not(#a):not(#b){background:#273244!important;color:#cbd5e1!important}
