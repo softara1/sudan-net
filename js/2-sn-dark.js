@@ -1,29 +1,41 @@
-/* Sudan Net dark mode runtime fixes (inline !important wins over the theme's cross-origin rules) */
+/* Sudan Net dark mode runtime fixes. Inline !important beats the theme's cross-origin rules.
+   Everything is reverted when the site is not in dark mode, so toggling stays clean. */
 (function () {
+  var STRIP = "main#topic .post-item>div>div[id]";
+  var ICONS = ".sn-id-contact a";
   function dark() { return document.documentElement.matches(".sn-dark"); }
-  function run() {
-    if (!dark()) return;
-    // quick-reply editor iframe: dark background + light typing color
-    document.querySelectorAll(".sceditor-container iframe").forEach(function (f) {
+  function frames() { return document.querySelectorAll(".sceditor-container iframe"); }
+  function apply() {
+    frames().forEach(function (f) {
       var d = f.contentDocument;
-      if (!d) return;
+      if (!d || !d.body) return;
       if (!d.getElementById("x")) {
         var s = d.createElement("style");
         s.id = "x";
         s.textContent = "html,body{background-color:#111827!important;color:#e5e7eb!important}";
         d.head.appendChild(s);
       }
-      if (d.body) d.body.style.setProperty("color", "#e5e7eb", "important");
+      d.body.style.setProperty("color", "#e5e7eb", "important");
     });
-    // first-post title strip (unclassed div keyed by post id)
-    document.querySelectorAll("main#topic .post-item>div>div[id]").forEach(function (p) {
+    document.querySelectorAll(STRIP).forEach(function (p) {
       p.style.setProperty("background", "#233553", "important");
     });
-    // author contact circles (@, mail, profile)
-    document.querySelectorAll(".sn-id-contact a").forEach(function (a) {
+    document.querySelectorAll(ICONS).forEach(function (a) {
       a.style.setProperty("background", "#273244", "important");
     });
   }
+  function revert() {
+    frames().forEach(function (f) {
+      var d = f.contentDocument;
+      if (!d) return;
+      var x = d.getElementById("x");
+      if (x) x.parentNode.removeChild(x);
+      if (d.body) d.body.style.removeProperty("color");
+    });
+    document.querySelectorAll(STRIP).forEach(function (p) { p.style.removeProperty("background"); });
+    document.querySelectorAll(ICONS).forEach(function (a) { a.style.removeProperty("background"); });
+  }
+  function run() { if (dark()) apply(); else revert(); }
   setInterval(run, 900);
   if (document.readyState !== "loading") run();
   else document.addEventListener("DOMContentLoaded", run);
