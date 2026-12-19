@@ -6,3 +6,11 @@ html.sn-dark body .sncv-title-frame input:not(#a):not(#b):not(#c){color:#e5e7eb!
 html.sn-dark body .block-posting .input-subtle:not(#a):not(#b):not(#c){background:#111827!important;color:#e5e7eb!important}
 html.sn-dark #sn-vb-brand:not(#a):not(#b){background:#0b1220!important;background-image:none!important}
 html.sn-dark #sn-vb-brand:not(#a):not(#b) *{color:#e5e7eb!important;-webkit-text-fill-color:#e5e7eb!important}
+html.sn-dark .snWall{background:#1f2937!important;border-color:#374151!important}
+html.sn-dark .snWall-composer{background:#1f2937!important;border-color:#374151!important}
+html.sn-dark .snWall-composer textarea,html.sn-dark .snWall-composer input{background:#111827!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark .friend-block-big{background:#1f2937!important;border-color:#374151!important}
+html.sn-dark .friend-block-big *{color:#e5e7eb!important}
+html.sn-dark #profile-menu ul li a{background:#1f2937!important;color:#cbd5e1!important;border-color:#374151!important}
+html.sn-dark .snProfBtn.ghost{background:#273244!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark #profile-tab-field-profil dd{background:#111827!important;color:#e5e7eb!important;border-color:#374151!important}
