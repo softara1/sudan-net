@@ -13,7 +13,7 @@
       if (!d.getElementById("x")) {
         var s = d.createElement("style");
         s.id = "x";
-        s.textContent = "html,body{background-color:#111827!important;color:#e5e7eb!important}";
+        s.textContent = "html,body{background-color:#111827!important;color:#e5e7eb!important}body *{color:#e5e7eb!important}body a{color:#93c5fd!important}";
         d.head.appendChild(s);
       }
       d.body.style.setProperty("color", "#e5e7eb", "important");
