@@ -6,9 +6,10 @@
   function dark() { return document.documentElement.matches(".sn-dark"); }
   function frames() { return document.querySelectorAll(".sceditor-container iframe"); }
   function apply() {
+    try {
     frames().forEach(function (f) {
       var d = f.contentDocument;
-      if (!d || !d.body) return;
+      if (!d || !d.body || !d.head) return;
       if (!d.getElementById("x")) {
         var s = d.createElement("style");
         s.id = "x";
@@ -23,6 +24,7 @@
     document.querySelectorAll(ICONS).forEach(function (a) {
       a.style.setProperty("background", "#273244", "important");
     });
+    } catch (e) {}
   }
   function revert() {
     frames().forEach(function (f) {
