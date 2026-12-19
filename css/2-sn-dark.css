@@ -59,3 +59,12 @@ html.sn-dark .box-foot *:not(#a):not(#b){color:#cbd5e1!important;-webkit-text-fi
 html.sn-dark ul.group_list li:not(#a):not(#b){background:#1f2937!important;border-color:#374151!important;color:#e5e7eb!important}
 html.sn-dark ul.group_list li>div:not(#a):not(#b){background:#111827!important;color:#e5e7eb!important;border-color:#374151!important}
 html.sn-dark ul.group_list li a:not(#a):not(#b){color:#93c5fd!important;-webkit-text-fill-color:#93c5fd!important}
+/* ==== batch 2026-12-19f: PM compose page, search result icons, placeholders ==== */
+html.sn-dark .sn-compose-heading:not(#a):not(#b){background:#233553!important;color:#cbd5e1!important;border-color:#374151!important}
+html.sn-dark .sn-compose-heading *:not(#a):not(#b){color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important}
+html.sn-dark .block.forum-hidden:not(#a):not(#b){background:#1f2937!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark .block-header.forum-hideable:not(#a):not(#b){background:#273244!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark #add_username:not(#a):not(#b),html.sn-dark input#find_user:not(#a):not(#b),html.sn-dark input.btn.btn-flat:not(#a):not(#b){background:#273244!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark span.sn-title-text:not(#a):not(#b){color:#e5e7eb!important;-webkit-text-fill-color:#e5e7eb!important}
+html.sn-dark input::placeholder,html.sn-dark textarea::placeholder{color:#9ca3af!important;opacity:1!important}
+html.sn-dark div.block-topics-icon:not(#a):not(#b){background:#273244!important;color:#93c5fd!important}
