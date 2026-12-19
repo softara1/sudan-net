@@ -48,3 +48,14 @@ html.sn-dark input[type=checkbox]:not(#a):not(#b){-webkit-appearance:none;appear
 html.sn-dark input[type=checkbox]:not(#a):not(#b):checked{background:#2563eb;border-color:#2563eb}
 html.sn-dark input[type=checkbox]:not(#a):not(#b):checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 html.sn-dark input[type=radio]:not(#a):not(#b){accent-color:#60a5fa}
+/* ==== batch 2026-12-19e: portal cards, groups list ==== */
+html.sn-dark .sn-portal-main .mod-news:not(#a):not(#b){background:#1f2937!important;border-color:#374151!important;color:#e5e7eb!important}
+html.sn-dark .sn-portal-main .mod-news .content,html.sn-dark .sn-portal-main .mod-news .content *:not(#a):not(#b){background:transparent!important;color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important;border-color:#374151!important}
+html.sn-dark .sn-portal-main .mod-news-header,html.sn-dark .sn-portal-main .mod-news-header *{background:transparent!important;color:#93c5fd!important;-webkit-text-fill-color:#93c5fd!important}
+html.sn-dark .sn-portal-main .mod-news-footer,html.sn-dark .sn-portal-main .mod-news-footer *{background:transparent!important;color:#93c5fd!important;-webkit-text-fill-color:#93c5fd!important}
+html.sn-dark .sn-portal-main .sn-portal-intro p,html.sn-dark .sn-portal-main .sn-portal-excerpt,html.sn-dark .sn-portal-excerpt{color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important}
+html.sn-dark .box-foot:not(#a):not(#b){background:#111827!important;color:#cbd5e1!important;border-color:#374151!important}
+html.sn-dark .box-foot *:not(#a):not(#b){color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important;border-color:#374151!important}
+html.sn-dark ul.group_list li:not(#a):not(#b){background:#1f2937!important;border-color:#374151!important;color:#e5e7eb!important}
+html.sn-dark ul.group_list li>div:not(#a):not(#b){background:#111827!important;color:#e5e7eb!important;border-color:#374151!important}
+html.sn-dark ul.group_list li a:not(#a):not(#b){color:#93c5fd!important;-webkit-text-fill-color:#93c5fd!important}
