@@ -17,3 +17,4 @@ html.sn-dark #profile-tab-field-profil dd{background:#111827!important;color:#e5
 html.sn-dark .snProfBtn.ghost:not(#a):not(#b){background:#273244!important;color:#e5e7eb!important;border-color:#374151!important}
 html.sn-dark .friend-buttons li a:not(#a):not(#b){background:#273244!important;color:#e5e7eb!important;border-color:#374151!important}
 html.sn-dark .snProfHero-rank:not(#a):not(#b){background:#273244!important;color:#cbd5e1!important}
+html.sn-dark .snWall-title{color:#cbd5e1!important}
