@@ -4,3 +4,5 @@ html.sn-dark body .sn-participation-strip:not(#a):not(#b):not(#c){background:#11
 html.sn-dark body .block.block-posting:not(#a):not(#b):not(#c){background:#1f2937!important}
 html.sn-dark body .sncv-title-frame input:not(#a):not(#b):not(#c){color:#e5e7eb!important}
 html.sn-dark body .block-posting .input-subtle:not(#a):not(#b):not(#c){background:#111827!important;color:#e5e7eb!important}
+html.sn-dark #sn-vb-brand:not(#a):not(#b){background:#0b1220!important;background-image:none!important}
+html.sn-dark #sn-vb-brand:not(#a):not(#b) *{color:#e5e7eb!important;-webkit-text-fill-color:#e5e7eb!important}
