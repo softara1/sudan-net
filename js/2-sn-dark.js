@@ -3,6 +3,7 @@
 (function () {
   var STRIP = "main#topic .post-item>div>div[id]";
   var ICONS = ".sn-id-contact a";
+  var SURF = ".block.forum-hidden,.block-header.forum-hideable,#add_username,input#find_user,input.btn.btn-flat,input.btn.btn-default,div.btn.btn-flat.btn-icon";
   function dark() { return document.documentElement.matches(".sn-dark"); }
   function frames() { return document.querySelectorAll(".sceditor-container iframe"); }
   function apply() {
@@ -24,6 +25,17 @@
     document.querySelectorAll(ICONS).forEach(function (a) {
       a.style.setProperty("background", "#273244", "important");
     });
+    document.querySelectorAll(SURF).forEach(function (e) {
+      e.style.setProperty("background", "#273244", "important");
+      e.style.setProperty("color", "#e5e7eb", "important");
+      e.style.setProperty("border-color", "#374151", "important");
+    });
+    if (!document.getElementById("sn-ph")) {
+      var st = document.createElement("style");
+      st.id = "sn-ph";
+      st.textContent = "html.sn-dark input::placeholder,html.sn-dark textarea::placeholder{color:#9ca3af!important;opacity:1!important}";
+      document.head.appendChild(st);
+    }
     } catch (e) {}
   }
   function revert() {
@@ -36,6 +48,13 @@
     });
     document.querySelectorAll(STRIP).forEach(function (p) { p.style.removeProperty("background"); });
     document.querySelectorAll(ICONS).forEach(function (a) { a.style.removeProperty("background"); });
+    document.querySelectorAll(SURF).forEach(function (e) {
+      e.style.removeProperty("background");
+      e.style.removeProperty("color");
+      e.style.removeProperty("border-color");
+    });
+    var st = document.getElementById("sn-ph");
+    if (st) st.parentNode.removeChild(st);
   }
   function run() { if (dark()) apply(); else revert(); }
   setInterval(run, 900);
