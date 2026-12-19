@@ -38,3 +38,8 @@ html.sn-dark table.table1 tr:not(#a):not(#b){background:#1f2937!important;color:
 html.sn-dark table.table1 th:not(#a):not(#b){background:#233553!important;color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important}
 html.sn-dark table.table1 td:not(#a):not(#b){background:#1f2937!important;color:#e5e7eb!important;border-color:#374151!important}
 html.sn-dark .pagination a.mobile-hidden-imp:not(#a){background:#1f2937!important;color:#93c5fd!important;border-color:#334155!important}
+/* ==== batch 2026-12-19c: sidebar links, UCP labels, PM checkbox, award tooltip ==== */
+html.sn-dark a.mainmenu:not(#a):not(#b){color:#93c5fd!important;-webkit-text-fill-color:#93c5fd!important}
+html.sn-dark #ucp .profile-field label,html.sn-dark #ucp .profile-field label span,html.sn-dark .block-content.profile-field label,html.sn-dark .block-content.profile-field label span{color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important}
+html.sn-dark span.award_tooltiptext:not(#a){background:#1f2937!important;color:#e5e7eb!important;border-color:#334155!important}
+html.sn-dark .notification-check:not(#a){background:#273244!important;border-color:#334155!important;color:#e5e7eb!important}
