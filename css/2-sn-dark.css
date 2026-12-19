@@ -43,3 +43,8 @@ html.sn-dark a.mainmenu:not(#a):not(#b){color:#93c5fd!important;-webkit-text-fil
 html.sn-dark #ucp .profile-field label,html.sn-dark #ucp .profile-field label span,html.sn-dark .block-content.profile-field label,html.sn-dark .block-content.profile-field label span{color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important}
 html.sn-dark span.award_tooltiptext:not(#a){background:#1f2937!important;color:#e5e7eb!important;border-color:#334155!important}
 html.sn-dark .notification-check:not(#a){background:#273244!important;border-color:#334155!important;color:#e5e7eb!important}
+/* ==== batch 2026-12-19d: native checkboxes/radios in dark ==== */
+html.sn-dark input[type=checkbox]:not(#a):not(#b){-webkit-appearance:none;appearance:none;width:15px;height:15px;border:1px solid #4b5563;border-radius:3px;background:#1f2937;position:relative;vertical-align:middle;cursor:pointer}
+html.sn-dark input[type=checkbox]:not(#a):not(#b):checked{background:#2563eb;border-color:#2563eb}
+html.sn-dark input[type=checkbox]:not(#a):not(#b):checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html.sn-dark input[type=radio]:not(#a):not(#b){accent-color:#60a5fa}
